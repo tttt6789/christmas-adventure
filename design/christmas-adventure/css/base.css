@@ -1,0 +1,190 @@
+/* ==========================================================
+   Christmas Travel Adventure — основа
+   Палитра: кремовая бумага, шалфей, бордо, пыльная роза,
+   лаванда, тёплое золото гирлянд.
+   ========================================================== */
+
+:root{
+  /* бумага */
+  --paper:        #FAF2E2;
+  --paper-lift:   #FFFCF5;
+  --paper-sink:   #F1E5CE;
+  --paper-edge:   #E7D9BE;
+
+  /* чернила */
+  --ink:          #2A2420;
+  --ink-2:        #544A40;
+  --ink-3:        #6F6152;
+
+  /* акценты */
+  --sage:         #7C8D6B;
+  --sage-deep:    #46543C;
+  --sage-soft:    #DEE5D4;
+  --burgundy:     #782C35;
+  --burgundy-deep:#541C24;
+  --pink:         #C08079;
+  --pink-soft:    #F2DCD6;
+  --lavender:     #9486AE;
+  --lavender-soft:#E6E0EE;
+  --gold:         #A87423;
+  --gold-bright:  #E9BE70;
+  --gold-soft:    #F8E9C9;
+
+  /* линии и тени */
+  --line:         #DFD0B4;
+  --line-soft:    #EADFCA;
+  --shadow-s:     0 2px 0 0 rgba(84,28,36,.06), 0 10px 22px -16px rgba(72,48,24,.55);
+  --shadow-m:     0 3px 0 0 rgba(84,28,36,.05), 0 20px 44px -26px rgba(72,48,24,.6);
+  --shadow-l:     0 6px 0 0 rgba(84,28,36,.04), 0 34px 70px -40px rgba(60,38,18,.65);
+
+  /* шрифты */
+  --display: "Yeseva One", "Georgia", "Times New Roman", serif;
+  --text: "Golos Text", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --hand: "Caveat", "Segoe Script", cursive;
+
+  /* сетка */
+  --measure: 1180px;
+  --gutter: clamp(20px, 4.4vw, 56px);
+  --rhythm: clamp(72px, 9vw, 132px);
+
+  /* ручки, которые крутит преподаватель */
+  --accent:        #782C35;
+  --accent-soft:   #F2DCD6;
+  --paper-tone:    #FAF2E2;
+  --title-scale:   1;
+  --air:           1;
+
+  --ease: cubic-bezier(.22,.72,.28,1);
+}
+
+*,*::before,*::after{ box-sizing:border-box; }
+
+html{
+  scroll-behavior:smooth;
+  scroll-padding-top: 92px;
+  -webkit-text-size-adjust:100%;
+}
+
+body{
+  margin:0;
+  background: var(--paper-tone);
+  color: var(--ink);
+  font-family: var(--text);
+  font-size: 18px;
+  line-height: 1.55;
+  font-weight: 400;
+  letter-spacing: .002em;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+@media (prefers-reduced-motion: reduce){
+  html{ scroll-behavior:auto; }
+  *,*::before,*::after{
+    animation-duration:.001ms !important;
+    animation-iteration-count:1 !important;
+    transition-duration:.001ms !important;
+  }
+}
+
+/* --- зерно бумаги поверх всего --- */
+.grain{
+  position: fixed; inset: 0;
+  pointer-events: none;
+  z-index: 60;
+  opacity: .38;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='0.30'/%3E%3C/svg%3E");
+}
+.grain::after{
+  content:"";
+  position:absolute; inset:0;
+  background: radial-gradient(120% 80% at 50% 0%, transparent 45%, rgba(120,86,40,.10) 100%);
+}
+
+.sprite{ position:absolute; width:0; height:0; overflow:hidden; }
+
+/* --- типографика --- */
+h1,h2,h3,h4{
+  font-family: var(--display);
+  font-weight: 400;
+  line-height: 1.06;
+  letter-spacing: -.012em;
+  margin: 0;
+  text-wrap: balance;
+}
+
+p{ margin: 0 0 .75em; }
+p:last-child{ margin-bottom:0; }
+
+a{ color: var(--burgundy); text-decoration-color: rgba(120,44,53,.4); text-underline-offset: 3px; }
+a:hover{ text-decoration-color: currentColor; }
+
+strong{ font-weight: 700; }
+em{ font-style: italic; }
+
+button, input, select, textarea{
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+}
+
+:focus-visible{
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* рукописные пометки */
+.hand{
+  font-family: var(--hand);
+  font-size: 22px;
+  line-height: 1.15;
+  color: var(--ink-2);
+  font-weight: 500;
+}
+
+/* мелкая служебная строка */
+.eyebrow{
+  font-family: var(--text);
+  font-size: 12px;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  font-weight: 600;
+  color: var(--burgundy);
+  margin: 0;
+}
+
+.lead{
+  font-size: clamp(18px, 1.6vw, 20px);
+  line-height: 1.5;
+  color: var(--ink-2);
+  max-width: 56ch;
+}
+
+.rule{
+  height:1px; border:0; margin:0;
+  background: linear-gradient(90deg, transparent, var(--line) 12%, var(--line) 88%, transparent);
+}
+
+/* утилиты */
+.sr-only{
+  position:absolute; width:1px; height:1px; padding:0; margin:-1px;
+  overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; border:0;
+}
+.nowrap{ white-space: nowrap; }
+
+.wrap{
+  width: min(100% - (var(--gutter) * 2), var(--measure));
+  margin-inline: auto;
+}
+
+/* латинские слова внутри русского текста — тот же шрифт, но чуть плотнее */
+.en{
+  font-family: var(--text);
+  font-weight: 600;
+  color: var(--sage-deep);
+}
+
+/* выбор мышью в заданиях отключён там, где он мешает */
+.no-select{ user-select:none; -webkit-user-select:none; }

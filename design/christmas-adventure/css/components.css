@@ -1,0 +1,289 @@
+/* ==========================================================
+   Компоненты: бумага, лента, кнопки, карточки задания
+   ========================================================== */
+
+/* ---------- кнопки ---------- */
+.btn{
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 52px;
+  padding: 0 26px;
+  border: 0;
+  border-radius: 999px;
+  background-color: #782C35;
+  color: #FFF8EC;
+  font-family: var(--text);
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: .01em;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: 0 12px 26px -16px rgba(84,28,36,.9);
+  transition: transform .16s var(--ease), box-shadow .16s var(--ease), background .16s var(--ease);
+}
+.btn:hover{ transform: translateY(-1px); box-shadow: 0 18px 30px -16px rgba(84,28,36,.85); background-color: #541C24; }
+.btn:active{ transform: translateY(0); }
+.btn svg{ width: 18px; height: 18px; }
+
+.btn--ghost{
+  background-color: #FFFCF5;
+  color: #2A2420;
+  border: 1px solid var(--line);
+  box-shadow: none;
+}
+.btn--ghost:hover{ background-color: #FFFFFF; border-color: var(--sage); box-shadow: var(--shadow-s); }
+
+.btn--sage{ background-color: #46543C; }
+.btn--sage:hover{ background-color: #38452f; }
+
+.btn--sm{ min-height: 44px; padding: 0 18px; font-size: 16px; }
+
+.btn[disabled]{ opacity: .45; cursor: not-allowed; transform: none; box-shadow: none; }
+
+/* ---------- бумажный лист ---------- */
+.paper{
+  position: relative;
+  background: var(--paper-lift);
+  border: 1px solid var(--line-soft);
+  border-radius: 3px;
+  box-shadow: var(--shadow-m);
+}
+.paper--pad{ padding: clamp(20px, 2.6vw, 34px); }
+.paper--soft{ background: color-mix(in srgb, var(--paper-lift) 60%, var(--paper-sink)); }
+
+/* васи-лента */
+.tape{
+  position: absolute;
+  width: 104px;
+  height: 30px;
+  background:
+    repeating-linear-gradient(90deg, rgba(255,255,255,.42) 0 3px, transparent 3px 9px),
+    linear-gradient(180deg, rgba(222,229,212,.92), rgba(210,220,196,.82));
+  border-left: 1px solid rgba(255,255,255,.5);
+  border-right: 1px solid rgba(255,255,255,.5);
+  box-shadow: 0 2px 5px rgba(80,60,30,.16);
+  opacity: .95;
+  pointer-events: none;
+}
+.tape--pink{
+  background:
+    repeating-linear-gradient(90deg, rgba(255,255,255,.42) 0 3px, transparent 3px 9px),
+    linear-gradient(180deg, rgba(242,220,214,.95), rgba(232,203,196,.85));
+}
+.tape--gold{
+  background:
+    repeating-linear-gradient(90deg, rgba(255,255,255,.4) 0 3px, transparent 3px 9px),
+    linear-gradient(180deg, rgba(248,233,201,.95), rgba(238,217,175,.85));
+}
+.tape--top-center{ top: -14px; left: 50%; transform: translateX(-50%) rotate(-2.4deg); }
+.tape--top-left{ top: -13px; left: 22px; transform: rotate(-5deg); }
+.tape--top-right{ top: -13px; right: 26px; transform: rotate(4deg); }
+
+/* ---------- ярлыки ---------- */
+.pill{
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .04em;
+  background: var(--sage-soft);
+  color: var(--sage-deep);
+  white-space: nowrap;
+}
+.pill--gold{ background: var(--gold-soft); color: #6E4A10; }
+.pill--pink{ background: var(--pink-soft); color: #7B3B36; }
+.pill--lav{ background: var(--lavender-soft); color: #4E4270; }
+.pill--line{ background: transparent; border: 1px solid var(--line); color: var(--ink-2); }
+
+.pill__dot{ width: 6px; height: 6px; border-radius: 50%; background: currentColor; opacity: .6; }
+
+/* ---------- сетка заданий ---------- */
+.tasks{
+  display: flex;
+  flex-direction: column;
+  gap: clamp(20px, 2.6vw, 30px);
+}
+
+/* ---------- карточка задания ---------- */
+.task{
+  position: relative;
+  background: var(--paper-lift);
+  border: 1px solid var(--line-soft);
+  border-radius: 3px;
+  box-shadow: var(--shadow-s);
+  padding: clamp(20px, 2.5vw, 30px);
+  transition: box-shadow .2s var(--ease);
+}
+.task.is-done{
+  box-shadow: 0 0 0 1px rgba(124,141,107,.45), var(--shadow-s);
+}
+.task.is-done .task__state{ opacity: 1; }
+
+.task__head{
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+.task__index{
+  flex: 0 0 auto;
+  width: 30px; height: 30px;
+  border-radius: 50%;
+  display: grid; place-items: center;
+  background: var(--paper-sink);
+  font-family: var(--display);
+  font-size: 14px;
+  color: var(--burgundy);
+  margin-top: 2px;
+}
+.task.is-done .task__index{ background: var(--sage-deep); color: #F7F1E2; }
+
+.task__headText{ flex: 1 1 auto; min-width: 0; }
+.task__title{
+  font-family: var(--display);
+  font-size: clamp(19px, 1.7vw, 22px);
+  line-height: 1.2;
+  color: var(--ink);
+  margin: 0 0 5px;
+}
+.task__instr{
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--ink-2);
+  margin: 0;
+  max-width: 68ch;
+}
+.task__instr .en{ color: var(--sage-deep); }
+
+.task__state{
+  flex: 0 0 auto;
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 12px; font-weight: 600;
+  letter-spacing: .04em;
+  color: var(--sage-deep);
+  opacity: 0;
+  transition: opacity .2s var(--ease);
+}
+.task__state svg{ width: 15px; height: 15px; }
+
+.task__body{ margin-top: 4px; }
+
+/* подсказка и обратная связь */
+.hint{
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  padding: 12px 14px;
+  background: var(--gold-soft);
+  border-radius: 2px;
+  font-size: 16px;
+  line-height: 1.45;
+  color: #5E4512;
+  margin-top: 14px;
+}
+.hint svg{ width: 17px; height: 17px; flex: 0 0 auto; margin-top: 2px; }
+
+.feedback{
+  margin-top: 14px;
+  padding: 12px 15px;
+  border-radius: 2px;
+  font-size: 16px;
+  line-height: 1.45;
+  display: none;
+  align-items: flex-start;
+  gap: 9px;
+}
+.feedback.is-on{ display: flex; }
+.feedback svg{ width: 18px; height: 18px; flex: 0 0 auto; margin-top: 1px; }
+.feedback--ok{ background: var(--sage-soft); color: var(--sage-deep); }
+.feedback--no{ background: var(--pink-soft); color: #7B3B36; }
+.feedback--note{ background: var(--gold-soft); color: #5E4512; }
+
+/* ---------- всплывающая звезда ---------- */
+.star-pop{
+  position: fixed;
+  z-index: 80;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 20px 12px 14px;
+  border-radius: 999px;
+  background: var(--burgundy);
+  color: #FFF6E6;
+  font-family: var(--display);
+  font-size: 17px;
+  box-shadow: 0 20px 40px -18px rgba(84,28,36,.9);
+  left: 50%;
+  bottom: 40px;
+  transform: translate(-50%, 24px) scale(.92);
+  opacity: 0;
+  transition: opacity .3s var(--ease), transform .3s var(--ease);
+}
+.star-pop.is-on{ opacity: 1; transform: translate(-50%, 0) scale(1); }
+.star-pop svg{ width: 22px; height: 22px; color: var(--gold-bright); }
+
+/* ---------- ступенька «итоги этапа» ---------- */
+.stage-foot{
+  margin-top: clamp(22px, 2.6vw, 32px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+.stage-foot__note{
+  font-family: var(--hand);
+  font-size: 22px;
+  color: var(--ink-2);
+  line-height: 1.1;
+}
+
+/* ---------- панель новой лексики ---------- */
+.wordbank{
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(196px, 1fr));
+  gap: 12px;
+}
+.wordbank__item{
+  border: 1px solid var(--line-soft);
+  background: var(--paper);
+  border-radius: 2px;
+  padding: 12px 14px;
+}
+.wordbank__en{
+  font-family: var(--display);
+  font-size: 18px;
+  color: var(--ink);
+  display: flex; align-items: baseline; gap: 7px;
+}
+.wordbank__en .say{
+  font-family: var(--text);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink-2);
+  letter-spacing: .02em;
+}
+.wordbank__ru{ font-size: 16px; color: var(--ink-2); margin-top: 2px; }
+
+@media (max-width: 720px){
+  .btn{ min-height: 48px; font-size: 15px; padding: 0 20px; }
+  .task__instr{ font-size: 16px; }
+}
+
+@media (max-width: 560px){
+  .task__head{
+    display: grid;
+    grid-template-columns: 30px minmax(0, 1fr);
+    column-gap: 12px;
+    row-gap: 8px;
+  }
+  .task__index{ grid-column: 1; grid-row: 1; }
+  .task__headText{ grid-column: 2; grid-row: 1; }
+  .task__state{ grid-column: 2; grid-row: 2; }
+}
